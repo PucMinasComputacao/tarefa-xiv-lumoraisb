@@ -1,25 +1,61 @@
-const data = {
-    "produtos": [
-      {
-        "id": 1,
-        "nome": "Smartphone Galaxy S23",
-        "preco": 3499.90,
-        "categoria": "Celulares",
-        "imagem": "https://example.com/imagens/galaxy-s23.jpg",
-        "descricao": "Smartphone com 128GB de armazenamento, câmera de alta resolução e excelente desempenho.",
-        "emEstoque": true
-      },
-      {
-        "id": 2,
-        "nome": "Notebook Dell Inspiron 15",
-        "preco": 4599.00,
-        "categoria": "Notebooks",
-        "imagem": "https://example.com/imagens/dell-inspiron-15.jpg",
-        "descricao": "Notebook com processador Intel i7, 16GB de RAM e SSD de 512GB, ideal para trabalho e estudos.",
-        "emEstoque": false
-      }
-    ]
+const API_URL = "http://localhost:3000/cursos";
+
+async function fetchItems() {
+  const response = await fetch(API_URL);
+  if (!response.ok) {
+    throw new Error("Falha ao buscar os cursos");
   }
+  return response.json();
+}
 
+function createCard(item) {
+  const card = document.createElement("article");
+  card.className = "course-card";
 
-  
+  card.innerHTML = `
+    <div class="card-media">
+      <img src="${item.imagem}" alt="${item.nome}" loading="lazy">
+      ${item.destaque ? '<span class="card-flag">Destaque</span>' : ""}
+    </div>
+    <div class="card-body">
+      <span class="card-category">${item.categoria}</span>
+      <h3 class="card-title">${item.nome}</h3>
+      <p class="card-text">${item.descricaoCurta}</p>
+      <div class="card-footer">
+        <span class="card-price">R$ ${item.valor}<small>/mês</small></span>
+        <a class="card-link" href="details.html?id=${item.id}">Ver detalhes</a>
+      </div>
+    </div>
+  `;
+
+  return card;
+}
+
+function renderCards(items) {
+  const list = document.getElementById("course-list");
+  const count = document.getElementById("course-count");
+  list.innerHTML = "";
+
+  items.forEach(item => {
+    list.appendChild(createCard(item));
+  });
+
+  count.textContent = `${items.length} cursos disponíveis`;
+}
+
+function showFeedback(message) {
+  const feedback = document.getElementById("feedback-state");
+  feedback.textContent = message;
+  feedback.hidden = false;
+}
+
+async function init() {
+  try {
+    const items = await fetchItems();
+    renderCards(items);
+  } catch (error) {
+    showFeedback("Não foi possível carregar os cursos. Verifique se o JSON Server está rodando na porta 3000.");
+  }
+}
+
+init();

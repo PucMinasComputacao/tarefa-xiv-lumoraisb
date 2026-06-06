@@ -1,13 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="script.js"></script>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escola de Música Harmonia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">♪</span>
+        <span class="brand-name">Harmonia</span>
+      </a>
+      <p class="brand-tagline">Escola de Música</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>Encontre o seu instrumento</h1>
+      <p>Cursos para todos os níveis, do primeiro acorde ao palco. Escolha um curso abaixo e veja todos os detalhes.</p>
+    </section>
+
+    <section class="catalog">
+      <div class="catalog-head">
+        <h2>Nossos cursos</h2>
+        <span class="catalog-count" id="course-count"></span>
+      </div>
+      <div class="course-grid" id="course-list"></div>
+      <p class="feedback-state" id="feedback-state" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Escola de Música Harmonia — todos os instrumentos, uma só sintonia.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

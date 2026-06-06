@@ -1,0 +1,367 @@
+:root {
+  --ink: #1d1a17;
+  --ink-soft: #5a534c;
+  --paper: #faf6ef;
+  --surface: #ffffff;
+  --amber: #c8821b;
+  --amber-deep: #9c6310;
+  --line: #e7ddcf;
+  --radius: 14px;
+  --shadow: 0 14px 30px rgba(40, 30, 15, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.site-header {
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 22px 0;
+}
+
+.header-inner {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  color: var(--amber);
+  font-size: 1.6rem;
+}
+
+.brand-name {
+  font-family: "Fraunces", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.brand-tagline {
+  font-size: 0.85rem;
+  color: #b7ada0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.page {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+  padding: 56px 0;
+}
+
+.hero {
+  max-width: 620px;
+  margin-bottom: 48px;
+}
+
+.hero h1 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.catalog-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 32px;
+}
+
+.catalog-head h2 {
+  font-family: "Fraunces", serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.catalog-count {
+  font-size: 0.9rem;
+  color: var(--amber-deep);
+  font-weight: 500;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.course-card {
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px rgba(40, 30, 15, 0.14);
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background-color: var(--line);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-flag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--amber);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.card-body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--amber-deep);
+}
+
+.card-title {
+  font-family: "Fraunces", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 8px 0 6px;
+}
+
+.card-text {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.card-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.card-price small,
+.detail-price small {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.card-link {
+  background-color: var(--ink);
+  color: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.card-link:hover {
+  background-color: var(--amber-deep);
+}
+
+.feedback-state {
+  margin-top: 32px;
+  padding: 20px;
+  background-color: #fdeccc;
+  border: 1px solid #f0d49a;
+  border-radius: var(--radius);
+  color: var(--amber-deep);
+  font-weight: 500;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--amber-deep);
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.detail-media {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.detail-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.detail-info h1 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 600;
+  margin: 8px 0 12px;
+}
+
+.detail-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.detail-text {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.chip {
+  background-color: #f3e9d8;
+  color: var(--amber-deep);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.detail-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.detail-meta dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.detail-meta dd {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.detail-error {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.detail-error h1 {
+  font-family: "Fraunces", serif;
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+
+.detail-error p {
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.site-footer {
+  background-color: var(--ink);
+  color: #b7ada0;
+  text-align: center;
+  padding: 28px 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .detail-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+}
